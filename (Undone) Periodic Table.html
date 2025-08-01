@@ -1,0 +1,717 @@
+<! DOCTYPE html>
+<head>
+    <title>Periodic Table</title>
+
+    <style>
+        svg {
+            height: 1000;
+            width: 1000;
+            border: black 2px solid;
+        }
+
+        polyline {
+            stroke: Black;
+            fill: transparent;
+        }
+    </style>
+</head>
+<body>
+    <canvas id = "display"></canvas>
+    <script>
+        function xAndYgridText() {
+            ctx.beginPath();
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 2;
+            ctx.fillStyle = "black";
+            ctx.fill();
+
+            // x-axis grid
+            for (i = 0; i <= canvas.width; i+=40) {
+                ctx.fillText(i, (-5 + i), 10);
+            }
+
+            for (i = 0; i <= canvas.width; i+=40) {
+                ctx.fillText(i, (-5 + i), canvas.height);
+            }
+
+            // y-axis grid
+            for (j = 0; j <= canvas.height; j+=40) {
+                ctx.fillText(j, 0, (5 + j));
+            }
+
+            for (j = 0; j <= canvas.height; j+=40) {
+                ctx.fillText(j, (canvas.width - 15), (5 + j));
+            }
+            ctx.stroke();
+        }
+    </script>
+    <script>
+        function elementBox(maxWidth, maxHeight, moveX, moveY, lineColor, contentColor) {
+            ctx.beginPath();
+
+            ctx.moveTo(0 + moveX, 0 + moveY);
+            ctx.lineTo(0 + moveX, maxHeight + moveY);
+            ctx.lineTo(maxWidth + moveX, maxHeight + moveY);
+            ctx.lineTo(maxWidth + moveX, 0 + moveY);
+            ctx.lineTo(0 + moveX, 0 + moveY);
+
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 2;
+            ctx.fillStyle = contentColor;
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        function elementInfo(maxWidth, maxHeight, moveX, moveY, atomicNumber, atomicMass, elementSymbol, borderLineColor, colorStateOfMatter, elementName, electronShells, electronConfiguration) {
+            ctx.beginPath();
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "bold 10px normal";
+            ctx.textAlign = "left";
+            ctx.fillText(atomicNumber, (((maxWidth / 4) * 0) + 5) + moveX, (((maxHeight / 4) * 0) + 15) + moveY);
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "normal 10px normal";
+            ctx.textAlign = "right";
+            ctx.fillText(atomicMass, (((maxWidth / 4) * 4) - 5) + moveX, (((maxHeight / 4) * 0) + 15) + moveY);
+
+            ctx.strokeStyle = borderLineColor;
+            ctx.lineWidth = 2;
+            ctx.fillStyle = colorStateOfMatter;
+            ctx.fill();
+            ctx.font = "bold 20px normal";
+            ctx.textAlign = "center";
+            ctx.strokeText(elementSymbol, (maxWidth / 2) + moveX, (maxHeight / 2) + moveY);
+            ctx.fillText(elementSymbol, (maxWidth / 2) + moveX, (maxHeight / 2) + moveY);
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "normal 10px normal";
+            ctx.textAlign = "center";
+            ctx.fillText(elementName, (maxWidth / 2) + moveX, (((maxHeight / 4) * 3) - 15) + moveY);
+            ctx.fillText(electronShells, (maxWidth / 2) + moveX, ((maxHeight / 4) * 3) + moveY);
+            ctx.fillText(electronConfiguration, (maxWidth / 2) + moveX, (((maxHeight / 4) * 3) + 15) + moveY);
+
+            ctx.stroke();
+        }
+
+        function elementBoxLabel(maxWidth, maxHeight, moveX, moveY, lineColorLabel, contentColorLabel) {
+            ctx.beginPath();
+
+            ctx.moveTo(0 + moveX, 0 + moveY);
+            ctx.lineTo(0 + moveX, maxHeight + moveY);
+            ctx.lineTo(maxWidth + moveX, maxHeight + moveY);
+            ctx.lineTo(maxWidth + moveX, 0 + moveY);
+            ctx.lineTo(0 + moveX, 0 + moveY);
+
+            ctx.strokeStyle = lineColorLabel;
+            ctx.lineWidth = 2;
+            ctx.fillStyle = contentColorLabel;
+            ctx.fill();
+            ctx.stroke();
+        }
+
+       function elementInfoLabel(maxWidth, maxHeight, moveX, moveY) {
+            ctx.beginPath();
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "bold 10px normal";
+            ctx.textAlign = "left";
+            ctx.fillText("Atomic", (((maxWidth / 4) * 0) + 5) + moveX, (((maxHeight / 4) * 0) + 15) + moveY);
+            ctx.fillText("Number", (((maxWidth / 4) * 0) + 5) + moveX, (((maxHeight / 4) * 0) + 25) + moveY);
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "normal 10px normal";
+            ctx.textAlign = "right";
+            ctx.fillText("Atomic", (((maxWidth / 4) * 4) - 5) + moveX, (((maxHeight / 4) * 0) + 15) + moveY);
+            ctx.fillText("Mass", (((maxWidth / 4) * 4) - 5) + moveX, (((maxHeight / 4) * 0) + 25) + moveY);
+
+            ctx.strokeStyle = "transparent";
+            ctx.lineWidth = 1.5;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "bold 20px normal";
+            ctx.textAlign = "center";
+            ctx.fillText("Symbol", (maxWidth / 2) + moveX, (maxHeight / 2) + moveY);
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "normal 10px normal";
+            ctx.textAlign = "center";
+            ctx.fillText("Name", (maxWidth / 2) + moveX, (((maxHeight / 4) * 3) - 15) + moveY);
+            ctx.fillText("Electron Shells", (maxWidth / 2) + moveX, ((maxHeight / 4) * 3) + moveY);
+            ctx.fillText("Electron Configuration", (maxWidth / 2) + moveX, (((maxHeight / 4) * 3) + 15) + moveY);
+
+            ctx.stroke();
+        }
+
+        function earthMetalsOneWord(maxWidth, maxHeight, moveX, moveY, oneWord) {
+            ctx.beginPath();
+
+            ctx.strokeStyle = "black";
+
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "normal 10px normal";
+            ctx.textAlign = "center";
+            ctx.fillText(oneWord, (maxWidth / 2) + moveX, ((maxHeight / 2) + 5) + moveY);
+
+            ctx.stroke();
+        }
+
+        function earthMetalsTwoWords(maxWidth, maxHeight, moveX, moveY, firstWord, secondWord) {
+            ctx.beginPath();
+
+            ctx.strokeStyle = "black";
+
+            ctx.lineWidth = 1;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = "normal 10px normal";
+            ctx.textAlign = "center";
+            ctx.fillText(firstWord, (maxWidth / 2) + moveX, (maxHeight / 2) + moveY);
+            ctx.fillText(secondWord, (maxWidth / 2) + moveX, ((maxHeight / 2) + 10) + moveY);
+
+            ctx.stroke();
+        }
+
+        function radioActive(maxWidth, maxHeight, scaleX, scaleY, moveX, moveY) {
+            ctx.beginPath();
+
+            ctx.moveTo((15 * scaleX) + (maxWidth / 2) - 5 + moveX, (0 * scaleY) + 5 + moveY);
+            ctx.lineTo((0 * scaleX) + (maxWidth / 2) - 5 + moveX, (35 * scaleY) + 5 + moveY);
+            ctx.lineTo((30 * scaleX) + (maxWidth / 2) - 5 + moveX, (35 * scaleY) + 5 + moveY);
+            ctx.lineTo((15 * scaleX) + (maxWidth / 2) - 5 + moveX, (0 * scaleY) + 5 + moveY);
+
+            ctx.moveTo((55 * scaleX) + (maxWidth / 2) - 5 + moveX, (0 * scaleY) + 5 + moveY);
+            ctx.lineTo((40 * scaleX) + (maxWidth / 2) - 5 + moveX, (35 * scaleY) + 5 + moveY);
+            ctx.lineTo((70 * scaleX) + (maxWidth / 2) - 5 + moveX, (35 * scaleY) + 5 + moveY);
+            ctx.lineTo((55 * scaleX) + (maxWidth / 2) - 5 + moveX, (0 * scaleY) + 5 + moveY);
+
+            ctx.moveTo((35 * scaleX) + (maxWidth / 2) - 5 + moveX, (45 * scaleY) + 5 + moveY);
+            ctx.lineTo((20 * scaleX) + (maxWidth / 2) - 5 + moveX, (80 * scaleY) + 5 + moveY);
+            ctx.lineTo((50 * scaleX) + (maxWidth / 2) - 5 + moveX, (80 * scaleY) + 5 + moveY);
+            ctx.lineTo((35 * scaleX) + (maxWidth / 2) - 5 + moveX, (45 * scaleY) + 5 + moveY);
+
+            ctx.moveTo((35 * scaleX) + (maxWidth / 2) - 5 + moveX, (45 * scaleY) + 5 + moveY);
+            ctx.lineTo((40 * scaleX) + (maxWidth / 2) - 5 + moveX, (35 * scaleY) + 5 + moveY);
+            ctx.lineTo((30 * scaleX) + (maxWidth / 2) - 5 + moveX, (35 * scaleY) + 5 + moveY);
+            ctx.lineTo((35 * scaleX) + (maxWidth / 2) - 5 + moveX, (45 * scaleY) + 5 + moveY);
+
+            ctx.strokeStyle = "black";
+            ctx.lineWidth = 2;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        function writeText(message, xDisplay, yDisplay, fontFormat, fontSize, textAlign) {
+            ctx.beginPath();
+
+            ctx.strokeStyle = "transparent";
+            ctx.lineWidth = 2;
+            ctx.fillStyle = "black";
+            ctx.fill();
+            ctx.font = fontFormat + " " + fontSize + " auto";
+            ctx.textAlign = textAlign;
+
+            ctx.fillText(message, xDisplay, yDisplay);
+
+            ctx.stroke();
+        }
+    </script>
+    <script>
+        canvas = document.getElementById("display");
+        canvas.height = 2800;
+        canvas.width = 3640;
+        ctx = canvas.getContext("2d");
+
+        xAndYgridText();
+
+        adjustYforTitle = 240;
+        maxWidth = 200;
+        maxHeight = 240;
+        maxWidthLegend = 70;
+        maxHeightLegend = 40;
+        gap = 2;
+        boxWidth = maxWidth + gap;
+        boxHeight = maxHeight + gap;
+
+        ctx.beginPath();
+
+        writeText("Periodic Table", (canvas.width / 2), 125, "normal", "48pt", "center");
+
+
+        // Template
+        elementBox(maxWidth, maxHeight, (boxWidth * 6.5), (boxHeight * 0) + adjustYforTitle, "black", "transparent");
+        elementInfoLabel(maxWidth, maxHeight, (boxWidth * 6.5), (boxHeight * 0) + adjustYforTitle);
+
+
+        // Actual Content
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 0) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 0) + adjustYforTitle, "1", "1.0080 u", "H", "black", "White", "Hydrogen", "1s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 0) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 0) + adjustYforTitle, "2", "4.00260 u", "He", "black", "White", "Helium", "1s^2", "");
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 1) + adjustYforTitle, "Red", "SandyBrown");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 1) + adjustYforTitle, "3", "7.0 u", "Li", "transparent", "black", "Lithium", "[He] 2s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 1) + adjustYforTitle, "Orange", "Gold");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 1) + adjustYforTitle, "4", "9.012183 u", "Be", "transparent", "black", "Beryllium", "[He] 2s^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 1) + adjustYforTitle, "Teal", "SkyBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 1) + adjustYforTitle, "5", "10.81 u", "B", "transparent", "black", "Boron", "[He] 2s^2 2p^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 1) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 1) + adjustYforTitle, "6", "12.011 u", "C", "transparent", "black", "Carbon", "[He] 2s^2 2p^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 1) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 1) + adjustYforTitle, "7", "14.007 u", "N", "black", "White", "Nitrogen", "[He] 2s^2 2p^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 1) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 1) + adjustYforTitle, "8", "15.999 u", "O", "black", "White", "Oxygen", "[He] 2s^2 2p^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 1) + adjustYforTitle, "Indigo", "MediumPurple");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 1) + adjustYforTitle, "9", "18.99840316 u", "F", "black", "White", "Fluorine", "[He] 2s^2 2p^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 1) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 1) + adjustYforTitle, "10", "20.180 u", "Ne", "black", "White", "Neon", "[He] 2s^2 2p^6", "");
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 2) + adjustYforTitle, "Red", "SandyBrown");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 2) + adjustYforTitle, "11", "22.9897693 u", "Na", "transparent", "black", "Sodium", "[Ne] 3s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 2) + adjustYforTitle, "Orange", "Gold");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 2) + adjustYforTitle, "12", "24.305 u", "Mg", "transparent", "black", "Magnesium", "[Ne] 3s^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 2) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 2) + adjustYforTitle, "13", "26.981538 u", "Al", "transparent", "black", "Aluminum", "[Ne] 3s^2 3p^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 2) + adjustYforTitle, "Teal", "SkyBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 2) + adjustYforTitle, "14", "28.085 u", "Si", "transparent", "black", "Silicon", "[Ne] 3s^2 3p^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 2) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 2) + adjustYforTitle, "15", "30.97376200 u", "P", "transparent", "black", "Phosphorus", "[Ne] 3s^2 3p^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 2) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 2) + adjustYforTitle, "16", "32.07 u", "S", "transparent", "black", "Sulfur", "[Ne] 3s^2 3p^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 2) + adjustYforTitle, "Indigo", "MediumPurple");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 2) + adjustYforTitle, "17", "35.45 u", "Cl", "black", "White", "Chlorine", "[Ne] 3s^2 3p^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 2) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 2) + adjustYforTitle, "18", "39.9 u", "Ar", "black", "White", "Argon", "[Ne] 3s^2 3p^6", "");
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 3) + adjustYforTitle, "Red", "SandyBrown");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 3) + adjustYforTitle, "19", "39.0983 u", "K", "transparent", "black", "Potassium", "[Ar] 4s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 3) + adjustYforTitle, "Orange", "Gold");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 3) + adjustYforTitle, "20", "40.08 u", "Ca", "transparent", "black", "Calcium", "[Ar]4s^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 3) + adjustYforTitle, "21", "44.95591 u", "Sc", "transparent", "black", "Scandium", "[Ar] 4s^2 3d^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 3) + adjustYforTitle, "22", "47.867 u", "Ti", "transparent", "black", "Titanium", "[Ar] 4s^2 3d^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 3) + adjustYforTitle, "23", "50.9415 u", "V", "transparent", "black", "Vanadium", "[Ar] 4s^2 3d^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 3) + adjustYforTitle, "24", "51.996 u", "Cr", "transparent", "black", "Chromium", "[Ar] 3d^5 4s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 3) + adjustYforTitle, "25", "54.93804 u", "Mn", "transparent", "black", "Manganese", "[Ar] 4s^2 3d^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 3) + adjustYforTitle, "26", "55.84 u", "Fe", "transparent", "black", "Iron", "[Ar] 4s^2 3d^6", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 3) + adjustYforTitle, "27", "58.93319 u", "Co", "transparent", "black", "Cobalt", "[Ar] 4s^2 3d^7", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 3) + adjustYforTitle, "28", "58.693 u", "Ni", "transparent", "black", "Nickel", "[Ar] 4s^2 3d^8", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 3) + adjustYforTitle, "29", "63.55 u", "Cu", "transparent", "black", "Copper", "[Ar] 4s^1 3d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 3) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 3) + adjustYforTitle, "30", "65.4 u", "Zn", "transparent", "black", "Zinc", "[Ar] 4s^2 3d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 3) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 3) + adjustYforTitle, "31", "69.723 u", "Ga", "transparent", "black", "Gallium", "[Ar] 4s^2 3d^10 4p^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 3) + adjustYforTitle, "Teal", "SkyBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 3) + adjustYforTitle, "32", "72.63 u", "Ge", "transparent", "black", "Germanium", "[Ar] 4s^2 3d^10 4p^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 3) + adjustYforTitle, "Teal", "SkyBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 3) + adjustYforTitle, "33", "74.92159 u", "As", "transparent", "black", "Arsenic", "[Ar] 4s^2 3d^10 4p^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 3) + adjustYforTitle, "DarkBlue", "LightBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 3) + adjustYforTitle, "34", "78.97 u", "Se", "transparent", "black", "Selenium", "[Ar] 4s^2 3d^10 4p^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 3) + adjustYforTitle, "Indigo", "MediumPurple");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 3) + adjustYforTitle, "35", "79.90 u", "Br", "black", "SkyBlue", "Bromine", "[Ar] 4s^2 3d^10 4p^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 3) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 3) + adjustYforTitle, "36", "83.80 u", "Kr", "black", "White", "Krypton", "[Ar] 4s^2 3d^10 4p^6", "");
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 4) + adjustYforTitle, "Red", "SandyBrown");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 4) + adjustYforTitle, "37", "85.468 u", "Rb", "transparent", "black", "Rubidium", "[Kr] 5s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 4) + adjustYforTitle, "Orange", "Gold");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 4) + adjustYforTitle, "38", "87.62 u", "Sr", "transparent", "black", "Strontium", "[Kr] 5s^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 4) + adjustYforTitle, "39", "88.90584 u", "Y", "transparent", "black", "Yttrium", "[Kr] 5s^2 4d^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 4) + adjustYforTitle, "40", "91.22 u", "Zr", "transparent", "black", "Zirconium", "[Kr] 5s^2 4d^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 4) + adjustYforTitle, "41", "92.90637 u", "Nb", "transparent", "black", "Niobium", "[Kr] 5s^1 4d^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 4) + adjustYforTitle, "42", "95.95 u", "Mo", "transparent", "black", "Molybdenum", "[Kr] 5s^1 4d^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 4) + adjustYforTitle, "43", "96.90636 u", "Te", "transparent", "black", "Technetium", "[Kr] 5s^2 4d^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 4) + adjustYforTitle, "44", "101.1 u", "Ru", "transparent", "black", "Ruthenium", "[Kr] 5s^1 4d^7", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 4) + adjustYforTitle, "45", "102.9055 u", "Rh", "transparent", "black", "Rhodium", "[Kr] 5s^1 4d^8", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 4) + adjustYforTitle, "46", "106.42 u", "Pd", "transparent", "black", "Palladium", "[Kr] 4d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 4) + adjustYforTitle, "47", "107.868 u", "Ag", "transparent", "black", "Silver", "[Kr] 5s^1 4d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 4) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 4) + adjustYforTitle, "48", "112.41 u", "Cd", "transparent", "black", "Cadmium", "[Kr] 5s^2 4d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 4) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 4) + adjustYforTitle, "49", "114.818 u", "In", "transparent", "black", "Indium", "[Kr] 5s^2 4d^10 5p^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 4) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 4) + adjustYforTitle, "50", "118.71 u", "Sn", "transparent", "black", "Tin", "[Kr] 5s^2 4d^10 5p^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 4) + adjustYforTitle, "Teal", "SkyBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 4) + adjustYforTitle, "51", "121.760 u", "Sb", "transparent", "black", "Antimony", "[Kr] 5s^2 4d^10 5p^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 4) + adjustYforTitle, "Teal", "SkyBlue");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 4) + adjustYforTitle, "52", "127.6 u", "Te", "transparent", "black", "Tellerium", "[Kr] 5s^2 4d^10 5p^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 4) + adjustYforTitle, "Indigo", "MediumPurple");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 4) + adjustYforTitle, "53", "126.9045 u", "I", "transparent", "black", "Iodine", "[Kr] 5s^2 4d^10 5p^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 4) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 4) + adjustYforTitle, "54", "131.29 u", "Xe", "black", "White", "Xenon", "[Kr] 5s^2 4d^10 5p^6", "");
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 5) + adjustYforTitle, "Red", "SandyBrown");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 5) + adjustYforTitle, "55", "132.9054520 u", "Cs", "transparent", "black", "Cesium", "[Xe] 6s^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 5) + adjustYforTitle, "Orange", "Gold");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 5) + adjustYforTitle, "56", "137.33 u", "Ba", "transparent", "black", "Barium", "[Xe] 6s^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 5) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 5) + adjustYforTitle, "57 - 71", "", "", "transparent", "transparent", "", "", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 5) + adjustYforTitle, "72", "178.49 u", "Hf", "transparent", "black", "Hafnium", "[Xe] 6s^2 4f^14 5d^2", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 5) + adjustYforTitle, "73", "180.9479 u", "Ta", "transparent", "black", "Tantalum", "[Xe] 6s^2 4f^14 5d^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 5) + adjustYforTitle, "74", "183.84 u", "W", "transparent", "black", "Tungsten", "[Xe] 6s^2 4f^14 5d^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 5) + adjustYforTitle, "75", "186.207 u", "Re", "transparent", "black", "Rhenium", "[Xe] 6s^2 4f^14 5d^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 5) + adjustYforTitle, "76", "190.2 u", "Os", "transparent", "black", "Osmiumy", "[Xe] 6s^2 4f^14 5d^6", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 5) + adjustYforTitle, "77", "192.22 u", "Ir", "transparent", "black", "Iridium", "[Xe] 6s^2 4f^14 5d^7", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 5) + adjustYforTitle, "78", "195.08 u", "Pt", "transparent", "black", "Platinum", "[Xe] 6s^1 4f^14 5d^9", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 5) + adjustYforTitle, "79", "196.96657 u", "Au", "transparent", "black", "Gold", "[Xe] 6s^1 4f^14 5d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 5) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 5) + adjustYforTitle, "80", "200.59 u", "Hg", "black", "SkyBlue", "Mercury", "[Xe] 6s^2 4f^14 5d^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 5) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 5) + adjustYforTitle, "81", "204.383 u", "Tl", "transparent", "black", "Thallium", "[Xe] 6s^2 4f^14", "5d^10 6p^1");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 5) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 5) + adjustYforTitle, "82", "207 u", "Pb", "transparent", "black", "Lead", "[Xe] 6s^2 4f^14", "5d^10 6p^2");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 5) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 5) + adjustYforTitle, "83", "208.98040 u", "Bi", "transparent", "black", "Bismuth", "[Xe] 6s^2 4f^14", "5d^10 6p^3");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 5) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 5) + adjustYforTitle, "84", "208.98243 u", "Po", "transparent", "black", "Polonium", "[Xe] 6s^2 4f^14", "5d^10 6p^4");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 15), (boxHeight * 5) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 5) + adjustYforTitle, "Indigo", "MediumPurple");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 5) + adjustYforTitle, "85", "209.98715 u", "At", "transparent", "black", "Astatine", "[Xe] 6s^2 4f^14", "5d^10 6p^5");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 16), (boxHeight * 5) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 5) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 5) + adjustYforTitle, "86", "222.01758 u", "Rn", "black", "White", "Radon", "[Xe] 6s^2 4f^14", "5d^10 6p^6");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 17), (boxHeight * 5) + adjustYforTitle);
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 6) + adjustYforTitle, "Red", "SandyBrown");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 0), (boxHeight * 6) + adjustYforTitle, "87", "223.01973 u", "Fr", "transparent", "black", "Francium", "[Rn] 7s^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 0), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 6) + adjustYforTitle, "Orange", "Gold");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 1), (boxHeight * 6) + adjustYforTitle, "88", "226.02541 u", "Ra", "transparent", "black", "Radium", "[Rn] 7s^2", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 1), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 6) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 2), (boxHeight * 6) + adjustYforTitle, "89 - 103", "", "", "transparent", "transparent", "", "", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 6) + adjustYforTitle, "104", "267.122 u", "Rf", "transparent", "black", "Rutherfordium", "[Rn] 7s^2 5f^14 6d^2", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 3), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 6) + adjustYforTitle, "105", "268.126 u", "Db", "transparent", "black", "Dubnium", "[Rn] 7s^2 5f^14 6d^3", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 4), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 6) + adjustYforTitle, "106", "269.128 u", "Sg", "transparent", "black", "Seaborgium", "[Rn] 7s^2 5f^14 6d^4", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 5), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 6) + adjustYforTitle, "107", "270.133 u", "Bh", "transparent", "black", "Bohrium", "[Rn] 7s^2 5f^14 6d^5", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 6), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 6) + adjustYforTitle, "108", "269.1336 u", "Hs", "transparent", "black", "Hassium", "[Rn] 7s^2 5f^14 6d^6", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 7), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 6) + adjustYforTitle, "109", "277.154 u", "Mt", "transparent", "black", "Meitnerium", "[Rn] 7s^2 5f^14 6d^7", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 8), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 6) + adjustYforTitle, "110", "282.166 u", "Ds", "transparent", "black", "Darmstadtium", "[Rn] 7s^2 5f^14 6d^8", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 9), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 6) + adjustYforTitle, "111", "282.169 u", "Rg", "transparent", "black", "Roentgenium", "[Rn] 7s^2 5f^14 6d^9", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 10), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 6) + adjustYforTitle, "black", "Yellow");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 6) + adjustYforTitle, "112", "286.179 u", "Cn", "transparent", "black", "Copernicium", "[Rn] 7s^2 5f^14 6d^10", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 11), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 6) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 6) + adjustYforTitle, "113", "286.182 u", "Uut", "transparent", "black", "Ununtrium", "[Rn] 5f^14 6d^10", "7s^2 7p^1");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 12), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 6) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 6) + adjustYforTitle, "114", "290.192 u", "Fl", "transparent", "black", "Flerovium", "[Rn] 7s^2 7p^2", "5f^14 6d^10");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 13), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 6) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 6) + adjustYforTitle, "115", "290.196 u", "Uup", "transparent", "black", "Ununpentium", "[Rn] 7s^2 7p^3", "5f^14 6d^10");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 14), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 6) + adjustYforTitle, "Green", "LightGreen");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 6) + adjustYforTitle, "116", "293.205 u", "Lv", "transparent", "black", "Livermorium", "[Rn] 7s^2 7p^4", "5f^14 6d^10");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 15), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 6) + adjustYforTitle, "Indigo", "MediumPurple");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 6) + adjustYforTitle, "117", "294.211 u", "Uus", "transparent", "black", "Ununseptium", "[Rn] 7s^2 7p^5", "5f^14 6d^10");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 16), (boxHeight * 6) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 6) + adjustYforTitle, "MediumOrchid", "Plum");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 6) + adjustYforTitle, "118", "295.216 u", "Uuo", "transparent", "black", "Ununoctium", "[Rn] 7s^2 7p^6", "5f^14 6d^10");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 17), (boxHeight * 6) + adjustYforTitle);
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 7) + adjustYforTitle, "57", "138.9055 u", "La", "transparent", "black", "Lanthanum", "[Xe] 6s^2 5d^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 7) + adjustYforTitle, "58", "140.116 u", "Ce", "transparent", "black", "Cerium", "[Xe] 6s^2 4f^1 5d^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 7) + adjustYforTitle, "59", "140.90766 u", "Pr", "transparent", "black", "Praseodymium", "[Xe] 6s^2 4f^3", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 7) + adjustYforTitle, "60", "144.24 u", "Nd", "transparent", "black", "Neodymium", "[Xe] 6s^2 4f^4", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 7) + adjustYforTitle, "61", "144.91276 u", "Pm", "transparent", "black", "Promethium", "[Xe] 6s^2 4f^5", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 7) + adjustYforTitle, "62", "150.4 u", "Sm", "transparent", "black", "Samarium", "[Xe] 6s^2 4f^6", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 7) + adjustYforTitle, "63", "151.964 u", "Eu", "transparent", "black", "Europium", "[Xe] 6s^2 4f^7", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 7) + adjustYforTitle, "64", "157.25 u", "Gd", "transparent", "black", "Gadolinium", "[Xe] 6s^2 4f^7 5d^1", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 7) + adjustYforTitle, "65", "158.92535 u", "Tb", "transparent", "black", "Terbium", "[Xe] 6s^2 4f^9", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 7) + adjustYforTitle, "66", "162.500 u", "Dy", "transparent", "black", "Dysprosium", "[Xe] 6s^2 4f^10", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 7) + adjustYforTitle, "67", "164.93033 u", "Ho", "transparent", "black", "Holmium", "[Xe] 6s^2 4f^11", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 7) + adjustYforTitle, "68", "167.26 u", "Er", "transparent", "black", "Erbium", "[Xe] 6s^2 4f^12", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 7) + adjustYforTitle, "69", "168.93422 u", "Tm", "transparent", "black", "Thulium", "[Xe] 6s^2 4f^13", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 7) + adjustYforTitle, "70", "173.05 u", "Yb", "transparent", "black", "Ytterbium", "[Xe] 6s^2 4f^14", "");
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 7) + adjustYforTitle, "DeepPink", "HotPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 7) + adjustYforTitle, "71", "174.9667 u", "Lu", "transparent", "black", "Lutetium", "[Xe] 6s^2 4f^14 5d^1", "");
+
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 3), (boxHeight * 8) + adjustYforTitle, "89", "227.02775 u", "Ac", "transparent", "black", "Actinium", "[Rn] 7s^2 6d^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 3), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 4), (boxHeight * 8) + adjustYforTitle, "90", "232.038 u", "Th", "transparent", "black", "Thorium", "[Rn] 7s^2 6d^2", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 4), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 5), (boxHeight * 8) + adjustYforTitle, "91", "231.03588 u", "Pa", "transparent", "black", "Protactinium", "[Rn] 7s^2 5f^2 6d^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 5), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 6), (boxHeight * 8) + adjustYforTitle, "92", "238.0289 u", "U", "transparent", "black", "Uranium", "[Rn] 7s^2 5f^3 6d^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 6), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 7), (boxHeight * 8) + adjustYforTitle, "93", "237.048172 u", "Np", "transparent", "black", "Neptunium", "[Rn] 7s^2 5f^4 6d^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 7), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 8), (boxHeight * 8) + adjustYforTitle, "94", "244.06420 u", "Pu", "transparent", "black", "Plutonium", "[Rn] 7s^2 5f^6", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 8), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 9), (boxHeight * 8) + adjustYforTitle, "95", "243.061380 u", "Am", "transparent", "black", "Americium", "[Rn] 7s^2 5f^7", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 9), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 10), (boxHeight * 8) + adjustYforTitle, "96", "247.07035 u", "Cm", "transparent", "black", "Curium", "[Rn] 7s^2 5f^7 6d^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 10), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 11), (boxHeight * 8) + adjustYforTitle, "97", "247.07031 u", "Bk", "transparent", "black", "Berkelium", "[Rn] 7s^2 5f^9", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 11), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 12), (boxHeight * 8) + adjustYforTitle, "98", "251.07959 u", "Cf", "transparent", "black", "Californium", "[Rn] 7s^2 5f^10", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 12), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 13), (boxHeight * 8) + adjustYforTitle, "99", "252.0830 u", "Es", "transparent", "black", "Einsteinium", "[Rn] 7s^2 5f^11", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 13), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 14), (boxHeight * 8) + adjustYforTitle, "100", "257.09511 u", "Fm", "transparent", "black", "Fermium", "[Rn] 5f^12 7s^2", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 14), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 15), (boxHeight * 8) + adjustYforTitle, "101", "258.09843 u", "Md", "transparent", "black", "Mendelevium", "[Rn] 7s^2 5f^13", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 15), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 16), (boxHeight * 8) + adjustYforTitle, "102", "259.10100 u", "No", "transparent", "black", "Nobelium", "[Rn] 7s^2 5f^14", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 16), (boxHeight * 8) + adjustYforTitle);
+
+        elementBox(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 8) + adjustYforTitle, "Pink", "LightPink");
+        elementInfo(maxWidth, maxHeight, (boxWidth * 17), (boxHeight * 8) + adjustYforTitle, "103", "266.120 u", "Lr", "transparent", "black", "Lawrencium", "[Rn] 7s^2 5f^14 6d^1", "");
+        radioActive(maxWidth, maxHeight, 1/6, 1/6, (boxWidth * 17), (boxHeight * 8) + adjustYforTitle);
+
+
+        // Legend
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 3) + 75, (boxHeight * 10) + adjustYforTitle, "Red", "SandyBrown");
+        earthMetalsTwoWords(maxWidthLegend, maxHeightLegend, (boxWidth * 3) + 75, (boxHeight * 10) + adjustYforTitle, "Alkali", "Metal");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 4) + 75, (boxHeight * 10) + adjustYforTitle, "Orange", "Gold");
+        earthMetalsTwoWords(maxWidthLegend, maxHeightLegend, (boxWidth * 4) + 75, (boxHeight * 10) + adjustYforTitle, "Alkaline", "Earth");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 5) + 75, (boxHeight * 10) + adjustYforTitle, "black", "Yellow");
+        earthMetalsTwoWords(maxWidthLegend, maxHeightLegend, (boxWidth * 5) + 75, (boxHeight * 10) + adjustYforTitle, "Transition", "Metal");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 6) + 75, (boxHeight * 10) + adjustYforTitle, "Green", "LightGreen");
+        earthMetalsTwoWords(maxWidthLegend, maxHeightLegend, (boxWidth * 6) + 75, (boxHeight * 10) + adjustYforTitle, "Basic", "Metal");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 7) + 75, (boxHeight * 10) + adjustYforTitle, "Teal", "SkyBlue");
+        earthMetalsOneWord(maxWidthLegend, maxHeightLegend, (boxWidth * 7) + 75, (boxHeight * 10) + adjustYforTitle, "Metalloid");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 8) + 75, (boxHeight * 10) + adjustYforTitle, "DarkBlue", "LightBlue");
+        earthMetalsOneWord(maxWidthLegend, maxHeightLegend, (boxWidth * 8) + 75, (boxHeight * 10) + adjustYforTitle, "Nonmetal");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 9) + 75, (boxHeight * 10) + adjustYforTitle, "Indigo", "MediumPurple");
+        earthMetalsOneWord(maxWidthLegend, maxHeightLegend, (boxWidth * 9) + 75, (boxHeight * 10) + adjustYforTitle, "Halogen");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 10) + 75, (boxHeight * 10) + adjustYforTitle, "MediumOrchid", "Plum");
+        earthMetalsTwoWords(maxWidthLegend, maxHeightLegend, (boxWidth * 10) + 75, (boxHeight * 10) + adjustYforTitle, "Noble", "Gas");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 11) + 75, (boxHeight * 10) + adjustYforTitle, "DeepPink", "HotPink");
+        earthMetalsOneWord(maxWidthLegend, maxHeightLegend, (boxWidth * 11) + 75, (boxHeight * 10) + adjustYforTitle, "Lanthanide");
+
+        elementBoxLabel(maxWidthLegend, maxHeightLegend, (boxWidth * 12) + 75, (boxHeight * 10) + adjustYforTitle, "Pink", "LightPink");
+        earthMetalsOneWord(maxWidthLegend, maxHeightLegend, (boxWidth * 12) + 75, (boxHeight * 10) + adjustYforTitle, "Actinide");
+
+
+        writeText("Source: https://pubchem.ncbi.nlm.nih.gov/periodic-table/#view=table&property=ElectronConfiguration", 5, 2760, "normal", "8pt", "left");
+
+        ctx.closePath();
+
+        download_img = function(el) {
+            var image2 = canvas.toDataURL("image/png");
+            el.href = image2;
+        };
+    </script>
+    <img src = "myImage.png"/>
+    <a id="download" download="myImage.png" href="" onclick="download_img(this);"><button>Download to myImage.png</button></a>
+</body>
+</html>
